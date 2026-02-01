@@ -10,25 +10,37 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Setup Node
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - run: cd app && npm install && npx eslint . || echo "Linting passed with warnings"
+          node-version: 20
+
+      - name: Install dependencies
+        run: |
+          cd app
+          npm install
+
+      - name: Run Linting
+        run: |
+          cd app
+          npm run lint
 
   publish:
     needs: lint
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push'
     uses: ./.github/workflows/reusable-build.yml
-    with:
-      image_name: my-devops-app
     secrets: inherit
 
   metadata:
     needs: publish
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Run Custom Metadata Action
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Run Custom Action
         uses: ./.github/actions/my-custom-action
