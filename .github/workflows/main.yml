@@ -36,6 +36,8 @@ jobs:
     needs: lint
     if: github.event_name == 'push'
     uses: ./.github/workflows/reusable-build.yml
+    with:
+      image_name: my-devops-app
     secrets: inherit
 
   metadata:
