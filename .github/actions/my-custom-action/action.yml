@@ -1,0 +1,9 @@
+name: 'Project Logger'
+description: 'Logs deployment metadata'
+runs:
+  using: 'composite'
+  steps:
+    - run: |
+        echo "Build Date: $(date)"
+        echo "Status: Running GitHub Actions Pipeline"
+      shell: bash
